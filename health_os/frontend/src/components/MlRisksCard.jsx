@@ -68,7 +68,11 @@ export default function MlRisksCard({
     return (
       <section className="surface-card p-4 sm:p-5">
         <div className="flex items-center gap-2 text-sm font-semibold text-ink">
-          <ChartRiskIcon size={16} className="text-brand shrink-0" />
+          <ChartRiskIcon
+            size={16}
+            style={{ color: "var(--ring-stress)" }}
+            className="shrink-0"
+          />
           <span className="whitespace-normal break-words">
             {t("ml.loadingTitle")}
           </span>
@@ -104,7 +108,11 @@ export default function MlRisksCard({
       <div className="flex items-start justify-between gap-2.5">
         <div className="min-w-0 flex-1 space-y-0.5">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <ChartRiskIcon size={16} className="text-brand shrink-0" />
+            <ChartRiskIcon
+              size={16}
+              style={{ color: "var(--ring-stress)" }}
+              className="shrink-0"
+            />
             <h2 className="text-sm font-semibold text-ink whitespace-normal break-words">
               {t("ml.title")}
             </h2>
@@ -126,9 +134,6 @@ export default function MlRisksCard({
               ?
             </button>
           </div>
-          <p className="text-xs text-ink-muted tabular-nums whitespace-normal break-words leading-snug">
-            {t("ml.cohortSubtitle")}
-          </p>
         </div>
 
         <button

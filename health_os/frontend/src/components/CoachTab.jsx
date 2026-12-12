@@ -81,19 +81,32 @@ export default function CoachTab({
     if (!trimmed) return;
 
     hapticImpact("medium");
+    const tempId = `temp-user-${Date.now()}`;
+    const optimisticMsg = {
+      id: tempId,
+      role: "user",
+      content: trimmed,
+      created_at: new Date().toISOString(),
+    };
+    setMessages((prev) => [...prev, optimisticMsg]);
     setSending(true);
     setError("");
     setInputText("");
 
     try {
       const res = await api.sendCoachMessage({ message: trimmed });
-      setMessages((prev) => [...prev, res.user_message, res.assistant_message]);
+      setMessages((prev) => {
+        const withoutTemp = prev.filter((m) => m.id !== tempId);
+        return [...withoutTemp, res.user_message, res.assistant_message];
+      });
       if (res.assistant_message?.structured?.is_emergency) {
         hapticNotify("warning");
       } else {
         hapticNotify("success");
       }
     } catch (err) {
+      setMessages((prev) => prev.filter((m) => m.id !== tempId));
+      setInputText(trimmed);
       setError(err.message);
       hapticNotify("error");
     } finally {

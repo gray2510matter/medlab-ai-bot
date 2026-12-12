@@ -106,7 +106,7 @@ export const TRANSLATIONS = {
     "auth.badge": "Ересектер нормасы 18–50 жас",
     "auth.heroTitle": "Күн сайынғы денсаулықтың байыпты бақылауы",
     "auth.heroSubtitle":
-      "«Күн контексті» күнделігі, 37 зертханалық көрсеткішті талдау, кезең қорытындылары, NHANES бағалауы және ЖИ-Ассистент.",
+      "«Күн күнделігі», 37 зертханалық көрсеткішті талдау, кезең қорытындылары, NHANES бағалауы және ЖИ-Ассистент.",
     "auth.savedProfiles": "Құрылғыда сақталған профильдер",
     "auth.signIn": "Кіру",
     "auth.removeFromList": "Тізімнен алып тастау",
@@ -160,29 +160,29 @@ export const TRANSLATIONS = {
     "home.obsDaysMany": "{n} күн бақылау",
     "home.dailyFocusTitle": "Күн қорытындысы / бағдары",
     "home.dailyFocusFallback":
-      "Төмендегі «Күн контексті» карточкаларының бірін толтырыңыз — бағдар бірден жаңарады.",
+      "Төмендегі «Күн күнделігі» карточкаларының бірін толтырыңыз — бағдар бірден жаңарады.",
     "home.todayFactsPrefix": "Бүгін ескерілді:",
     "home.askCoachBtn": "ЖИ-Ассистентпен талқылау",
     "home.askCoachFallback":
       "Бүгінгі белгілерім мен талдауларымды ескере отырып, күннің қалған бөлігіне байыпты жоспар ұсын.",
     "home.panelBtn": "«{title}» панелі",
 
-    "rings.title": "Күн контексті",
+    "rings.title": "Күн күнделігі",
     "rings.allFilled": "Барлық 4 карточка толтырылды",
     "rings.filledCount": "Толтырылды: {count} / 4",
     "rings.sleep": "Ұйқы",
     "rings.nutrition": "Тамақтану",
     "rings.activity": "Қозғалыс",
     "rings.stress": "Стресс",
-    "rings.sleepEmpty": "Ұзақтығын белгілеу үшін басыңыз",
+    "rings.sleepEmpty": "Ұзақтығы көрсетілмеген",
     "rings.sleepNormal": "Бәрі қалыпты болды",
     "rings.recorded": "Жазылды",
     "rings.nutritionFluidOnly": "Сұйықтық белгіленді · ас мәзірі жазылмаған",
-    "rings.nutritionEmpty": "Тамақ пен суды жазу үшін басыңыз",
+    "rings.nutritionEmpty": "Тамақ пен су жазылмаған",
     "rings.activityRecorded": "Бүгін белгіленді",
-    "rings.activityEmpty": "Жүктеме деңгейін таңдау үшін басыңыз",
+    "rings.activityEmpty": "Жүктеме белгіленбеген",
     "rings.stressRecorded": "Бүгін белгіленді",
-    "rings.stressEmpty": "Күйіңізді белгілеу үшін басыңыз",
+    "rings.stressEmpty": "Күйіңіз белгіленбеген",
     "rings.unrecognizedPrefix": "Танылмады:",
 
     // CheckinModals
@@ -283,8 +283,7 @@ export const TRANSLATIONS = {
     "orders.reminderOn": "Еске салғыш қосулы",
     "orders.reminderOff": "Еске салғыш өшірулі",
     "orders.markDone": "Белгілеу",
-    "orders.noRegular":
-      "Әзірге еске салғыштар жоқ. Кесте қосу үшін «Қосу» батырмасын басыңыз.",
+    "orders.noRegular": "Әзірге еске салғыштар жоқ.",
     "orders.fallbackDisclaimer":
       "Қосымша ем тағайындамайды және дәрігер кеңесін алмастырмайды.",
 
@@ -357,7 +356,7 @@ export const TRANSLATIONS = {
     "labs.noLabsText":
       "Қолыңызда дайын бланк болғанда жүктеңіз немесе мысал үшін сол жақтан «Демо 1 / Демо 2» таңдаңыз.",
     "labs.panelsTitle": "4 өмірлік панель",
-    "labs.panelsSubtitle": "Көрсеткіштер мен мағынасын ашу үшін панельді басыңыз",
+    "labs.panelsSubtitle": "Бағыттар бойынша көрсеткіштер топтары",
     "labs.submittedTotal": "Тапсырылды: {count}",
     "labs.statusEmpty": "Тапсырылмаған",
     "labs.statusDeviations": "Ауытқулар: {count}",
@@ -545,6 +544,11 @@ export const TRANSLATIONS = {
     "profile.themeLabel": "Оформление тақырыбы:",
     "profile.langLabel": "Қосымша, ЖИ-Ассистент және хабарламалар тілі:",
     "profile.tzLabel": "Уақыт белдеуі:",
+    "tz.almaty": "Астана (UTC+5)",
+    "tz.moscow": "Мәскеу (UTC+3)",
+    "tz.dubai": "Дубай (UTC+4)",
+    "tz.london": "Лондон (UTC+0)",
+    "tz.new_york": "Нью-Йорк (UTC-5)",
 
     // Telegram Notifications block
     "notif.title": "Telegram хабарламалары",
@@ -562,9 +566,9 @@ export const TRANSLATIONS = {
     "notif.retestAria": "Талдауларды қайта тапсыру хабарламалары",
     "notif.retestOn": "Қайта тапсыру еске салғыштары қосылды",
     "notif.retestOff": "Қайта тапсыру еске салғыштары өшірілді",
-    "notif.eveningTitle": "Кешкі «Күн контексті»",
+    "notif.eveningTitle": "Кешкі «Күн күнделігі»",
     "notif.eveningSub": "Бүгінгі чек-ин бос болса, жұмсақ еске салу",
-    "notif.eveningAria": "Күн контексті туралы кешкі еске салу",
+    "notif.eveningAria": "Күн күнделігі туралы кешкі еске салу",
     "notif.eveningOn": "Кешкі еске салу қосылды",
     "notif.eveningOff": "Кешкі еске салу өшірілді",
     "notif.eveningTimeLabel": "Кешкі еске салу уақыты:",
@@ -596,7 +600,7 @@ export const TRANSLATIONS = {
     "profile.logout": "Профильді ауыстыру / Шығу",
     "profile.deleteBtn": "Профиль деректерін жою",
     "profile.deleteConfirmText":
-      "Осы профильді, «Күн контексті» жазбаларын, ассистент тарихын, тағайындаулар мен талдауларды қайтарымсыз жою керек пе?",
+      "Осы профильді, «Күн күнделігі» жазбаларын, ассистент тарихын, тағайындаулар мен талдауларды қайтарымсыз жою керек пе?",
 
     // TelegramLoginWidget
     "tg.loginHeader": "Telegram аккаунты арқылы кіру",
@@ -666,7 +670,7 @@ export const TRANSLATIONS = {
     "bmi.normal": "В пределах стандартного референсного диапазона (18,5–24,9 кг/м²)",
     "bmi.above": "Выше стандартного референсного диапазона (18,5–24,9 кг/м²)",
 
-    "rhythm.gentle.title": "Щадящий",
+    "rhythm.gentle.title": "Лёгкий",
     "rhythm.gentle.subtitle": "Восстановление и мягкий темп",
     "rhythm.standard.title": "Стандартный",
     "rhythm.standard.subtitle": "Ровный ежедневный баланс",
@@ -676,7 +680,7 @@ export const TRANSLATIONS = {
     "auth.badge": "Взрослые нормы 18–50 лет",
     "auth.heroTitle": "Спокойный контроль здоровья каждый день",
     "auth.heroSubtitle":
-      "Дневник «Контекст дня», разбор 37 лабораторных показателей, итоги по периодам, оценка NHANES и ИИ-Ассистент.",
+      "«Дневник дня», разбор 37 лабораторных показателей, итоги по периодам, оценка NHANES и ИИ-Ассистент.",
     "auth.savedProfiles": "Сохранённые профили на устройстве",
     "auth.signIn": "Войти",
     "auth.removeFromList": "Убрать из списка",
@@ -726,29 +730,29 @@ export const TRANSLATIONS = {
     "home.rhythmPrefix": "Ритм:",
     "home.dailyFocusTitle": "Вывод / Фокус дня",
     "home.dailyFocusFallback":
-      "Заполните любую карточку «Контекста дня» ниже — ориентир обновится сразу.",
+      "Заполните любую карточку «Дневника дня» ниже — ориентир обновится сразу.",
     "home.todayFactsPrefix": "Учтено за сегодня:",
     "home.askCoachBtn": "Обсудить с ИИ-Ассистентом",
     "home.askCoachFallback":
       "Подскажи спокойный план на остаток дня с учётом моих отметок и анализов.",
     "home.panelBtn": "Панель «{title}»",
 
-    "rings.title": "Контекст дня",
+    "rings.title": "Дневник дня",
     "rings.allFilled": "Все 4 карточки заполнены",
     "rings.filledCount": "Заполнено: {count} из 4",
     "rings.sleep": "Сон",
     "rings.nutrition": "Питание",
     "rings.activity": "Движение",
     "rings.stress": "Стресс",
-    "rings.sleepEmpty": "Нажмите, чтобы отметить длительность",
+    "rings.sleepEmpty": "Длительность не указана",
     "rings.sleepNormal": "Всё было нормально",
     "rings.recorded": "Записано",
     "rings.nutritionFluidOnly": "Жидкость отмечена · рацион не записан",
-    "rings.nutritionEmpty": "Нажмите, чтобы записать еду и воду",
+    "rings.nutritionEmpty": "Еда и вода не указаны",
     "rings.activityRecorded": "Отмечено за сегодня",
-    "rings.activityEmpty": "Нажмите, чтобы выбрать уровень нагрузки",
+    "rings.activityEmpty": "Нагрузка не указана",
     "rings.stressRecorded": "Отмечено за сегодня",
-    "rings.stressEmpty": "Нажмите, чтобы отметить состояние",
+    "rings.stressEmpty": "Состояние не указано",
     "rings.unrecognizedPrefix": "Не распознано:",
 
     "modal.sleepTitle": "Как спалось?",
@@ -847,8 +851,7 @@ export const TRANSLATIONS = {
     "orders.reminderOn": "Напоминание вкл.",
     "orders.reminderOff": "Напоминание выкл.",
     "orders.markDone": "Отметить",
-    "orders.noRegular":
-      "Напоминаний пока нет. Нажмите «Добавить», чтобы задать расписание.",
+    "orders.noRegular": "Напоминаний пока нет.",
     "orders.fallbackDisclaimer":
       "Приложение не назначает лечение и не заменяет консультацию врача.",
 
@@ -920,8 +923,7 @@ export const TRANSLATIONS = {
     "labs.noLabsText":
       "Загрузите готовый бланк или откройте «Демо 1 / Демо 2» слева для примера.",
     "labs.panelsTitle": "Четыре жизненные панели",
-    "labs.panelsSubtitle":
-      "Нажмите на карточку панели, чтобы раскрыть суть и показатели",
+    "labs.panelsSubtitle": "Группы показателей по направлениям",
     "labs.submittedTotal": "Сдано показателей: {count}",
     "labs.statusEmpty": "Пока не сдано",
     "labs.statusDeviations": "Отклонений: {count}",
@@ -1105,6 +1107,11 @@ export const TRANSLATIONS = {
     "profile.themeLabel": "Тема оформления:",
     "profile.langLabel": "Язык приложения, ИИ-Ассистента и уведомлений:",
     "profile.tzLabel": "Часовой пояс:",
+    "tz.almaty": "Астана (UTC+5)",
+    "tz.moscow": "Москва (UTC+3)",
+    "tz.dubai": "Дубай (UTC+4)",
+    "tz.london": "Лондон (UTC+0)",
+    "tz.new_york": "Нью-Йорк (UTC-5)",
 
     "notif.title": "Уведомления в Telegram",
     "notif.subtitle":
@@ -1121,9 +1128,9 @@ export const TRANSLATIONS = {
     "notif.retestAria": "Уведомления о пересдаче анализов",
     "notif.retestOn": "Напоминания о пересдаче включены",
     "notif.retestOff": "Напоминания о пересдаче выключены",
-    "notif.eveningTitle": "Вечерний «Контекст дня»",
+    "notif.eveningTitle": "Вечерний «Дневник дня»",
     "notif.eveningSub": "Мягкое напоминание, если сегодня чек-ин ещё пустой",
-    "notif.eveningAria": "Вечернее напоминание о Контексте дня",
+    "notif.eveningAria": "Вечернее напоминание о Дневнике дня",
     "notif.eveningOn": "Вечернее напоминание включено",
     "notif.eveningOff": "Вечернее напоминание выключено",
     "notif.eveningTimeLabel": "Время вечернего напоминания:",
@@ -1154,7 +1161,7 @@ export const TRANSLATIONS = {
     "profile.logout": "Сменить профиль / Выйти",
     "profile.deleteBtn": "Удалить данные профиля",
     "profile.deleteConfirmText":
-      "Удалить этот профиль, записи «Контекста дня», историю ассистента, назначения и анализы без возможности восстановления?",
+      "Удалить этот профиль, записи «Дневника дня», историю ассистента, назначения и анализы без возможности восстановления?",
 
     "tg.loginHeader": "Вход через аккаунт Telegram",
     "tg.noBotText":
@@ -1223,7 +1230,7 @@ export const TRANSLATIONS = {
     "bmi.normal": "Within the standard reference range (18.5–24.9 kg/m²)",
     "bmi.above": "Above the standard reference range (18.5–24.9 kg/m²)",
 
-    "rhythm.gentle.title": "Gentle",
+    "rhythm.gentle.title": "Light",
     "rhythm.gentle.subtitle": "Low-strain recovery and calm pace",
     "rhythm.standard.title": "Standard",
     "rhythm.standard.subtitle": "Steady everyday balance",
@@ -1233,7 +1240,7 @@ export const TRANSLATIONS = {
     "auth.badge": "Adult reference ranges 18–50",
     "auth.heroTitle": "Calm everyday health tracking",
     "auth.heroSubtitle":
-      "Daily Context log, 37-biomarker lab analysis, period summaries, NHANES risk estimates, and AI Assistant.",
+      "Daily Diary log, 37-biomarker lab analysis, period summaries, NHANES risk estimates, and AI Assistant.",
     "auth.savedProfiles": "Saved profiles on this device",
     "auth.signIn": "Sign in",
     "auth.removeFromList": "Remove from list",
@@ -1282,29 +1289,29 @@ export const TRANSLATIONS = {
     "home.rhythmPrefix": "Rhythm:",
     "home.dailyFocusTitle": "Daily Takeaway / Focus",
     "home.dailyFocusFallback":
-      "Log any Daily Context card below — your daily takeaway updates right away.",
+      "Log any Daily Diary card below — your daily takeaway updates right away.",
     "home.todayFactsPrefix": "Logged today:",
     "home.askCoachBtn": "Discuss with AI Assistant",
     "home.askCoachFallback":
       "Suggest a calm plan for the rest of today based on my check-ins and labs.",
     "home.panelBtn": "Panel \"{title}\"",
 
-    "rings.title": "Daily Context",
+    "rings.title": "Daily Diary",
     "rings.allFilled": "All 4 cards logged",
     "rings.filledCount": "Logged: {count} of 4",
     "rings.sleep": "Sleep",
     "rings.nutrition": "Nutrition",
     "rings.activity": "Movement",
     "rings.stress": "Stress",
-    "rings.sleepEmpty": "Tap to log sleep duration",
+    "rings.sleepEmpty": "Duration not logged",
     "rings.sleepNormal": "Slept well",
     "rings.recorded": "Logged",
     "rings.nutritionFluidOnly": "Fluids logged · meals not recorded",
-    "rings.nutritionEmpty": "Tap to log meals and fluids",
+    "rings.nutritionEmpty": "Meals and fluids not logged",
     "rings.activityRecorded": "Logged today",
-    "rings.activityEmpty": "Tap to select activity level",
+    "rings.activityEmpty": "Activity not logged",
     "rings.stressRecorded": "Logged today",
-    "rings.stressEmpty": "Tap to log stress level",
+    "rings.stressEmpty": "State not logged",
     "rings.unrecognizedPrefix": "Not recognized:",
 
     "modal.sleepTitle": "How did you sleep?",
@@ -1402,8 +1409,7 @@ export const TRANSLATIONS = {
     "orders.reminderOn": "Reminder on",
     "orders.reminderOff": "Reminder off",
     "orders.markDone": "Mark done",
-    "orders.noRegular":
-      "No reminders yet. Click \"Add\" to set a schedule.",
+    "orders.noRegular": "No reminders yet.",
     "orders.fallbackDisclaimer":
       "The app does not prescribe treatment and does not replace medical advice.",
 
@@ -1474,8 +1480,7 @@ export const TRANSLATIONS = {
     "labs.noLabsText":
       "Upload an existing lab sheet or try \"Demo 1 / Demo 2\" on the left to preview.",
     "labs.panelsTitle": "Four Life Panels",
-    "labs.panelsSubtitle":
-      "Click a panel card to expand its overview and biomarkers",
+    "labs.panelsSubtitle": "Biomarker groups by health area",
     "labs.submittedTotal": "Submitted: {count}",
     "labs.statusEmpty": "Not uploaded yet",
     "labs.statusDeviations": "Out of range: {count}",
@@ -1657,6 +1662,11 @@ export const TRANSLATIONS = {
     "profile.themeLabel": "Theme:",
     "profile.langLabel": "App, AI Assistant & Notification Language:",
     "profile.tzLabel": "Timezone:",
+    "tz.almaty": "Astana (UTC+5)",
+    "tz.moscow": "Moscow (UTC+3)",
+    "tz.dubai": "Dubai (UTC+4)",
+    "tz.london": "London (UTC+0)",
+    "tz.new_york": "New York (UTC-5)",
 
     "notif.title": "Telegram Notifications",
     "notif.subtitle":
@@ -1673,9 +1683,9 @@ export const TRANSLATIONS = {
     "notif.retestAria": "Lab retest notifications",
     "notif.retestOn": "Retest reminders enabled",
     "notif.retestOff": "Retest reminders disabled",
-    "notif.eveningTitle": "Evening Daily Context",
+    "notif.eveningTitle": "Evening Daily Diary",
     "notif.eveningSub": "Gentle nudge if today's check-in is still empty",
-    "notif.eveningAria": "Evening Daily Context reminder",
+    "notif.eveningAria": "Evening Daily Diary reminder",
     "notif.eveningOn": "Evening reminder enabled",
     "notif.eveningOff": "Evening reminder disabled",
     "notif.eveningTimeLabel": "Evening reminder time:",
@@ -1706,7 +1716,7 @@ export const TRANSLATIONS = {
     "profile.logout": "Switch profile / Sign out",
     "profile.deleteBtn": "Delete profile data",
     "profile.deleteConfirmText":
-      "Permanently delete this profile, Daily Context logs, AI Assistant history, orders, and lab results?",
+      "Permanently delete this profile, Daily Diary logs, AI Assistant history, orders, and lab results?",
 
     "tg.loginHeader": "Sign in with Telegram",
     "tg.noBotText":

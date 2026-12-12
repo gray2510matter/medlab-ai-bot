@@ -98,7 +98,7 @@ export default function DoctorOrdersCard({ ordersData, onRefresh }) {
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 space-y-0.5">
           <div className="flex items-center gap-2">
-            <ClipboardMedIcon size={16} className="text-brand shrink-0" />
+            <ClipboardMedIcon size={16} className="text-ink-secondary shrink-0" />
             <h2 className="text-sm font-semibold text-ink">{t("orders.title")}</h2>
           </div>
           <p className="text-xs text-ink-muted">{t("orders.subtitle")}</p>

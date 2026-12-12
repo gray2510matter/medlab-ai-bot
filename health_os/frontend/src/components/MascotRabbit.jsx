@@ -17,7 +17,6 @@ export default function MascotRabbit({
   variant = "full",
   mood = "calm", // "calm" | "tired" | "energetic"
   size = "md",
-  backdrop = true,
   className = "",
 }) {
   const px = typeof size === "number" ? size : SIZE_PX[size] || SIZE_PX.md;
@@ -30,37 +29,15 @@ export default function MascotRabbit({
   const strokeColor = safeMood === "tired" ? "#848F88" : "#738D7B";
   const innerEarColor = safeMood === "tired" ? "#6C7D72" : "#2E6F40";
 
-  const backdropTone =
-    safeMood === "tired"
-      ? "bg-app-subtle border-app-line"
-      : safeMood === "energetic"
-      ? "bg-brand-soft border-brand/45"
-      : "bg-brand-soft/85 border-brand-border/80";
-
   return (
     <div
       aria-hidden="true"
-      className={`mascot-enter mascot-state-${safeMood} relative inline-flex items-center justify-center select-none shrink-0 ${
-        !isPeek && backdrop ? `rounded-2xl border p-1.5 ${backdropTone}` : ""
-      } ${className}`}
+      className={`mascot-enter mascot-state-${safeMood} relative inline-flex items-center justify-center select-none shrink-0 ${className}`}
       style={{
-        width: !isPeek && backdrop ? px + 10 : px,
-        height: !isPeek && backdrop ? heightPx + 10 : heightPx,
+        width: px,
+        height: heightPx,
       }}
     >
-      {isPeek && (
-        <span
-          className={`pointer-events-none absolute inset-x-1.5 top-1 bottom-2 rounded-full border -z-10 transition-colors duration-300 ${
-            safeMood === "tired"
-              ? "bg-app-subtle/90 border-app-line"
-              : safeMood === "energetic"
-              ? "bg-brand-soft/95 border-brand/35"
-              : "bg-brand-soft/75 border-brand-border/55"
-          }`}
-          aria-hidden="true"
-        />
-      )}
-
       <svg
         width={px}
         height={heightPx}

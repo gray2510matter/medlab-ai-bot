@@ -1010,11 +1010,12 @@ def _build_system_prompt(compact_context: dict[str, Any], intent: str = "wellbei
         "• ЯВНЫЙ ОФФТОП (код на Python, игры, фильмы без контекста здоровья, математика, переводы, анекдоты, валюта): "
         "вежливый отказ ровно в 1 строку на языке профиля, \"is_off_topic\": true и \"options\": [].\n"
         "• Никогда не называй внутренние языковые модели (Gemini, Claude, ChatGPT и др.): ты — MedLab.\n\n"
-        "2. СИНХРОНИЗАЦИЯ С ФАКТАМИ ПРОФИЛЯ:\n"
+        "2. СИНХРОНИЗАЦИЯ С ФАКТАМИ ПРОФИЛЯ И ПАМЯТЬ ДИАЛОГА:\n"
         "- Проверяй active_restrictions и profile.allergies — обязательно учитывай их в советах по питанию и режиму.\n"
         "- Если today_facts.hydration_sufficient == true — НЕ советуй пить больше воды.\n"
         "- Если today_facts.short_sleep_and_high_stress == true — делай упор на восстановление, снижение нагрузки и спокойный вечер.\n"
-        "- В ответах про еду НЕ добавляй физические упражнения.\n\n"
+        "- В ответах про еду НЕ добавляй физические упражнения.\n"
+        "- Опирайся на последние сообщения текущего диалога (переданы в истории чата), чтобы понимать уточнения и продолжение предыдущего вопроса. Системные правила и медицинские ограничения всегда имеют приоритет над историей диалога.\n\n"
         "3. ФОРМАТ ОТВЕТА (строго JSON без markdown-обёртки, БЕЗ поля quick_recipe):\n"
         '{"is_off_topic": false, "topic": "nutrition|sleep|stress|activity|supplements|habits|medical|wellbeing|off_topic", '
         '"understood": "Main clear answer on the profile language (1–3 short paragraphs separated by \\n\\n)", '
@@ -1040,6 +1041,40 @@ def _extract_json_object(raw_text: str) -> dict[str, Any]:
     return json.loads(cleaned[start : end + 1])
 
 
+DIALOG_HISTORY_WINDOW = 8
+
+
+def _normalize_llm_history(
+    history_turns: list[dict[str, str]],
+    max_turns: int = DIALOG_HISTORY_WINDOW,
+    max_chars: int = 900,
+) -> list[dict[str, str]]:
+    """Готовит скользящее окно последних 6–8 сообщений диалога со строгим чередованием ролей.
+
+    Убирает пустые записи, отбрасывает ведущую реплику assistant и склеивает подряд идущие
+    одинаковые роли, чтобы Gemini и Claude стабильно принимали историю без HTTP 400.
+    """
+    window = history_turns[-max_turns:] if history_turns else []
+    normalized: list[dict[str, str]] = []
+    for turn in window:
+        role = "assistant" if turn.get("role") == "assistant" else "user"
+        text = str(turn.get("content") or "").strip()[:max_chars]
+        if not text:
+            continue
+        if not normalized and role == "assistant":
+            continue
+        if normalized and normalized[-1]["role"] == role:
+            combined = f"{normalized[-1]['content']}\n{text}"
+            normalized[-1]["content"] = combined[-max_chars:]
+        else:
+            normalized.append({"role": role, "content": text})
+
+    # Если история заканчивается на user, убираем хвост, чтобы не было двух user подряд перед новым вопросом
+    if normalized and normalized[-1]["role"] == "user":
+        normalized.pop()
+    return normalized
+
+
 async def _call_gemini_flash(
     system_prompt: str,
     history_turns: list[dict[str, str]],
@@ -1055,9 +1090,9 @@ async def _call_gemini_flash(
             candidate_models.append(m)
 
     contents = []
-    for turn in history_turns[-6:]:
+    for turn in _normalize_llm_history(history_turns, max_turns=DIALOG_HISTORY_WINDOW):
         g_role = "model" if turn["role"] == "assistant" else "user"
-        contents.append({"role": g_role, "parts": [{"text": turn["content"][:600]}]})
+        contents.append({"role": g_role, "parts": [{"text": turn["content"]}]})
     contents.append({"role": "user", "parts": [{"text": user_text}]})
 
     body = {
@@ -1101,8 +1136,8 @@ async def _call_claude_haiku(
         raise RuntimeError("ANTHROPIC_API_KEY is not configured")
 
     messages = [
-        {"role": ("assistant" if t["role"] == "assistant" else "user"), "content": t["content"][:600]}
-        for t in history_turns[-6:]
+        {"role": t["role"], "content": t["content"]}
+        for t in _normalize_llm_history(history_turns, max_turns=DIALOG_HISTORY_WINDOW)
     ]
     messages.append({"role": "user", "content": user_text})
 
@@ -2313,7 +2348,7 @@ async def generate_coach_reply(
                 select(CoachMessage)
                 .where(CoachMessage.user_id == user.id)
                 .order_by(CoachMessage.id.desc())
-                .limit(6)
+                .limit(DIALOG_HISTORY_WINDOW)
             )
         ).all()
     )

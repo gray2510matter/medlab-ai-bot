@@ -37,18 +37,18 @@ DAILY_RHYTHMS_I18N: dict[str, dict[str, dict[str, str]]] = {
             ),
         },
         "ru": {
-            "title": "Щадящий",
+            "title": "Лёгкий",
             "subtitle": "Мягкое восстановление при усталости, недосыпе или высокой загрузке",
             "coach_hint": (
-                "Выбран щадящий ритм дня: предлагай бережное восстановление без интенсивных нагрузок, "
+                "Выбран лёгкий ритм дня: предлагай бережное восстановление без интенсивных нагрузок, "
                 "простые быстрые шаги и приоритет отдыха."
             ),
         },
         "en": {
-            "title": "Gentle",
+            "title": "Light",
             "subtitle": "Low-strain recovery during fatigue, short sleep, or heavy workload",
             "coach_hint": (
-                "Gentle daily rhythm selected: suggest low-strain recovery without intense workouts, "
+                "Light daily rhythm selected: suggest low-strain recovery without intense workouts, "
                 "simple practical steps, and prioritizing rest."
             ),
         },
@@ -290,11 +290,11 @@ def get_age_range_error(lang: str = "kk") -> str:
 def get_anthropometry_range_error(lang: str = "kk") -> str:
     return ANTHROPOMETRY_RANGE_ERROR_I18N[normalize_lang(lang)]
 
-# Настройка «Ритм дня» («Щадящий» / «Стандартный» / «Интенсивный»)
+# Настройка «Ритм дня» («Лёгкий» / «Стандартный» / «Интенсивный»)
 DAILY_RHYTHMS: dict[str, dict[str, Any]] = {
     "gentle": {
         "code": "gentle",
-        "title": "Щадящий",
+        "title": "Лёгкий",
         "subtitle": "Мягкое восстановление при усталости, недосыпе или высокой загрузке",
         "activity_target_minutes": 20,
         "activity_target_steps": 5000,
@@ -303,7 +303,7 @@ DAILY_RHYTHMS: dict[str, dict[str, Any]] = {
         "sleep_optimal_min": 7.5,
         "sleep_optimal_max": 9.0,
         "coach_hint": (
-            "Выбран щадящий ритм дня: предлагай бережное восстановление без интенсивных нагрузок, "
+            "Выбран лёгкий ритм дня: предлагай бережное восстановление без интенсивных нагрузок, "
             "простые быстрые шаги и приоритет отдыха."
         ),
     },
@@ -462,7 +462,8 @@ STRESS_CATEGORY_LABELS_RU = {
 
 NUTRITION_FLAG_LABELS_RU = {
     "protein": "Белковые блюда",
-    "veggies": "Овощи и фрукты",
+    "veggies": "Овощи и зелень",
+    "fruits": "Фрукты и ягоды",
     "sweet": "Сладкое и выпечка",
     "fatty_fastfood": "Фастфуд и жареное",
     "late_meal": "Поздний приём пищи",
@@ -1028,9 +1029,9 @@ def build_daily_focus(
     if not checkin or not filled_parts:
         if lifestyle_lab_focus:
             focus_text = pick(
-                f"«Күн контекстінің» кез келген карточкасын толтырыңыз — ал тапсырылған талдауларды ({lab_label}) ескерсек, бүгін {lab_hint}.",
-                f"Заполните любую карточку «Контекста дня» — а с учётом сданных анализов ({lab_label}) сегодня {lab_hint}.",
-                f"Log any Daily Context card — based on your labs ({lab_label}), today {lab_hint}.",
+                f"«Күн күнделігінің» кез келген карточкасын толтырыңыз — ал тапсырылған талдауларды ({lab_label}) ескерсек, бүгін {lab_hint}.",
+                f"Заполните любую карточку «Дневника дня» — а с учётом сданных анализов ({lab_label}) сегодня {lab_hint}.",
+                f"Log any Daily Diary card — based on your labs ({lab_label}), today {lab_hint}.",
             )
             coach_prompt = pick(
                 f"Талдауларымды ({lab_label}) және «{rhythm['title']}» ырғағын ескеріп, бүгінге байыпты жоспар ұсыншы.",
@@ -1086,9 +1087,9 @@ def build_daily_focus(
             f"Short sleep{disruption_detail} combined with high stress calls for recovery: trim extra workload, choose a light warm dinner, and dim screens 30–40 minutes before bed.",
         )
         coach_prompt = pick(
-            f"Күн контексті: {filled_joined}{disruption_detail}. Жүктемені қалай азайтып, кешкі асқа не дайындауға және ұйқыға қалай тыныш дайындалуға болады?",
-            f"Контекст дня: {filled_joined}{disruption_detail}. Как снизить нагрузку, что лёгкого приготовить на ужин и как спокойно подготовиться ко сну?",
-            f"Daily context: {filled_joined}{disruption_detail}. How can I ease workload, make a light dinner, and wind down calmly for sleep?",
+            f"Күн күнделігі: {filled_joined}{disruption_detail}. Жүктемені қалай азайтып, кешкі асқа не дайындауға және ұйқыға қалай тыныш дайындалуға болады?",
+            f"Дневник дня: {filled_joined}{disruption_detail}. Как снизить нагрузку, что лёгкого приготовить на ужин и как спокойно подготовиться ко сну?",
+            f"Daily diary: {filled_joined}{disruption_detail}. How can I ease workload, make a light dinner, and wind down calmly for sleep?",
         )
     elif short_sleep or has_sleep_disruption:
         disruption_detail = ""
@@ -1099,8 +1100,8 @@ def build_daily_focus(
         if lifestyle_lab_focus:
             focus_text = pick(
                 f"Ұйқы толық болмағандықтан{disruption_detail} артық жүктемесіз жеңіл қарқынды ұстаныңыз, ал талдауларды ({lab_label}) ескеріп {lab_hint}.",
-                f"После неполного восстановления сна{disruption_detail} держите щадящий темп без перегрузок, а с учётом анализов ({lab_label}) {lab_hint}.",
-                f"After incomplete sleep recovery{disruption_detail}, keep an easy pace without overload, and given your labs ({lab_label}), {lab_hint}.",
+                f"После неполного восстановления сна{disruption_detail} держите лёгкий темп без перегрузок, а с учётом анализов ({lab_label}) {lab_hint}.",
+                f"After incomplete sleep recovery{disruption_detail}, keep a light pace without overload, and given your labs ({lab_label}), {lab_hint}.",
             )
         elif hydration_sufficient:
             focus_text = pick(
@@ -1115,13 +1116,13 @@ def build_daily_focus(
                 f"Sleep was short today{disruption_detail}: stick to a gentle pace, avoid compensating with extra coffee, and plan an earlier bedtime.",
             )
         coach_prompt = pick(
-            f"Күн контексті: {filled_joined}{disruption_detail}"
+            f"Күн күнделігі: {filled_joined}{disruption_detail}"
             + (f"; талдаулар: {lab_label}." if lab_label else ".")
             + " Кешке дейін жұмсақ қалпына келіп, ұйқы режимін қалай реттеуге болады?",
-            f"Контекст дня: {filled_joined}{disruption_detail}"
+            f"Дневник дня: {filled_joined}{disruption_detail}"
             + (f"; анализы: {lab_label}." if lab_label else ".")
             + " Как мягко восстановиться до вечера и выстроить режим сна без перегрузки?",
-            f"Daily context: {filled_joined}{disruption_detail}"
+            f"Daily diary: {filled_joined}{disruption_detail}"
             + (f"; labs: {lab_label}." if lab_label else ".")
             + " How can I recover smoothly through the evening and reset my sleep routine?",
         )
@@ -1148,13 +1149,13 @@ def build_daily_focus(
                 f"High stress logged{reason_hint}: take 5 quiet minutes with slow exhales, choose a simple warm dinner, and mute evening notifications.",
             )
         coach_prompt = pick(
-            f"Күн контексті: {filled_joined}{reason_hint}"
+            f"Күн күнделігі: {filled_joined}{reason_hint}"
             + (f"; талдаулар: {lab_label}." if lab_label else ".")
             + " Кешті экрансыз тыныш өткізіп, ұйқыға қалай дайындалуға болады?",
-            f"Контекст дня: {filled_joined}{reason_hint}"
+            f"Дневник дня: {filled_joined}{reason_hint}"
             + (f"; анализы: {lab_label}." if lab_label else ".")
             + " Как спокойно разгрузить вечер без экрана и подготовиться ко сну?",
-            f"Daily context: {filled_joined}{reason_hint}"
+            f"Daily diary: {filled_joined}{reason_hint}"
             + (f"; labs: {lab_label}." if lab_label else ".")
             + " How can I unwind this evening without screens and prepare for sleep?",
         )
@@ -1180,13 +1181,13 @@ def build_daily_focus(
             ),
         )
         coach_prompt = pick(
-            f"Күн контексті: {filled_joined}"
+            f"Күн күнделігі: {filled_joined}"
             + (f"; талдаулар: {lab_label}." if lab_label else ".")
             + " Қарапайым азық-түліктен жеңіл әрі қолжетімді кешкі ас нұсқасын ұсыншы.",
-            f"Контекст дня: {filled_joined}"
+            f"Дневник дня: {filled_joined}"
             + (f"; анализы: {lab_label}." if lab_label else ".")
             + " Предложи простой и доступный ужин из обычных продуктов для ровного самочувствия.",
-            f"Daily context: {filled_joined}"
+            f"Daily diary: {filled_joined}"
             + (f"; labs: {lab_label}." if lab_label else ".")
             + " Suggest a simple, affordable dinner from everyday groceries for steady energy.",
         )
@@ -1228,13 +1229,13 @@ def build_daily_focus(
                 + (f" (considering labs: {lab_label})." if lifestyle_lab_focus else "."),
             )
         coach_prompt = pick(
-            f"Күн контексті: {filled_joined}"
+            f"Күн күнделігі: {filled_joined}"
             + (f"; талдаулар: {lab_label}." if lab_label else ".")
             + " Қарапайым азық-түліктен кешкі асқа 3 жеңіл әрі тиімді нұсқа ұсыншы.",
-            f"Контекст дня: {filled_joined}"
+            f"Дневник дня: {filled_joined}"
             + (f"; анализы: {lab_label}." if lab_label else ".")
             + " Предложи 3 простых бюджетных варианта ужина из обычных продуктов.",
-            f"Daily context: {filled_joined}"
+            f"Daily diary: {filled_joined}"
             + (f"; labs: {lab_label}." if lab_label else ".")
             + " Suggest 3 simple, budget-friendly dinner ideas using everyday groceries.",
         )
@@ -1252,13 +1253,13 @@ def build_daily_focus(
                 f"Movement is minimal so far: a short walk or {min(15, target_min)} minutes of light mobility will ease static fatigue before evening.",
             )
         coach_prompt = pick(
-            f"Күн контексті: {filled_joined}"
+            f"Күн күнделігі: {filled_joined}"
             + (f"; талдаулар: {lab_label}." if lab_label else ".")
             + " Арқа мен мойынға 5–10 минуттық жеңіл сергіту және кешкі жоспар ұсыншы.",
-            f"Контекст дня: {filled_joined}"
+            f"Дневник дня: {filled_joined}"
             + (f"; анализы: {lab_label}." if lab_label else ".")
             + " Подскажи короткую мягкую разгрузку для спины и шеи на 5–10 минут и план на вечер.",
-            f"Daily context: {filled_joined}"
+            f"Daily diary: {filled_joined}"
             + (f"; labs: {lab_label}." if lab_label else ".")
             + " Suggest a gentle 5–10 minute neck and back stretch and an evening plan.",
         )
@@ -1269,9 +1270,9 @@ def build_daily_focus(
             f"Your daily rhythm looks steady ({', '.join(filled_parts[:2])}). Given your labs ({lab_label}), today {lab_hint}.",
         )
         coach_prompt = pick(
-            f"Күн контексті: {filled_joined}; талдаулар: {lab_label}. Осы көрсеткіштерді ескеріп кешке не дайындауға болады?",
-            f"Контекст дня: {filled_joined}; анализы: {lab_label}. Что простого приготовить на вечер с учётом этих показателей?",
-            f"Daily context: {filled_joined}; labs: {lab_label}. What is a simple dinner to cook tonight considering these markers?",
+            f"Күн күнделігі: {filled_joined}; талдаулар: {lab_label}. Осы көрсеткіштерді ескеріп кешке не дайындауға болады?",
+            f"Дневник дня: {filled_joined}; анализы: {lab_label}. Что простого приготовить на вечер с учётом этих показателей?",
+            f"Daily diary: {filled_joined}; labs: {lab_label}. What is a simple dinner to cook tonight considering these markers?",
         )
     else:
         tail = (
@@ -1293,9 +1294,9 @@ def build_daily_focus(
             f"Calm, steady rhythm ({', '.join(filled_parts[:3])}). {tail}",
         )
         coach_prompt = pick(
-            f"Күн контексті: {filled_joined}. Қарапайым азық-түліктен кешкі ас пен күнді тыныш аяқтау идеясын ұсыншы.",
-            f"Контекст дня: {filled_joined}. Подскажи идею простого ужина из обычных продуктов и спокойного завершения дня.",
-            f"Daily context: {filled_joined}. Suggest a simple everyday dinner idea and a calm way to wrap up the evening.",
+            f"Күн күнделігі: {filled_joined}. Қарапайым азық-түліктен кешкі ас пен күнді тыныш аяқтау идеясын ұсыншы.",
+            f"Дневник дня: {filled_joined}. Подскажи идею простого ужина из обычных продуктов и спокойного завершения дня.",
+            f"Daily diary: {filled_joined}. Suggest a simple everyday dinner idea and a calm way to wrap up the evening.",
         )
 
     return {

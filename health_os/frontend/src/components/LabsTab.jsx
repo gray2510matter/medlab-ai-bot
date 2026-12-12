@@ -42,6 +42,14 @@ const PANEL_ICONS = {
   doctor_checkup: DoctorCheckupIcon,
 };
 
+const PANEL_ICON_COLORS = {
+  energy_iron: "var(--ring-activity)",
+  sleep_stress_thyroid: "var(--ring-sleep)",
+  metabolism_nutrition: "var(--ring-nutrition)",
+  immunity_recovery: "var(--ring-stress)",
+  doctor_checkup: "var(--text-secondary)",
+};
+
 const PANEL_ESSENCE_FALLBACK = {
   energy_iron: {
     kk: "оттегі мен сергектік",
@@ -1086,12 +1094,12 @@ export default function LabsTab({
                 className="tactile-btn w-full rounded-xl bg-app-subtle hover:bg-app-elevated border border-app-line hover:border-brand px-3 py-2.5 text-xs font-medium text-ink flex items-center justify-between gap-2 text-left"
               >
                 <span className="inline-flex items-center gap-2 min-w-0">
-                  <BookCatalogIcon size={15} className="text-brand shrink-0" />
+                  <BookCatalogIcon size={15} className="text-ink-secondary shrink-0" />
                   <span className="whitespace-normal break-words leading-snug">
                     {t("labs.catalogBtn", { count: supportedCount })}
                   </span>
                 </span>
-                <ChevronRightIcon size={14} className="text-brand shrink-0" />
+                <ChevronRightIcon size={14} className="text-ink-muted shrink-0" />
               </button>
 
               <p className="text-[11px] text-ink-muted leading-snug">
@@ -1365,7 +1373,14 @@ export default function LabsTab({
                         >
                           <div className="space-y-2 w-full">
                             <div className="flex items-start justify-between gap-2">
-                              <div className="w-9 h-9 rounded-xl bg-app-subtle border border-app-line flex items-center justify-center text-brand shrink-0">
+                              <div
+                                className="w-9 h-9 rounded-xl bg-app-subtle border border-app-line flex items-center justify-center shrink-0"
+                                style={{
+                                  color:
+                                    PANEL_ICON_COLORS[pnl.panel] ||
+                                    "var(--text-secondary)",
+                                }}
+                              >
                                 <PanelIcon size={17} />
                               </div>
 
@@ -1459,7 +1474,7 @@ export default function LabsTab({
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-lg bg-app-subtle border border-app-line flex items-center justify-center text-brand shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-app-subtle border border-app-line flex items-center justify-center text-ink-secondary shrink-0">
                         <DoctorCheckupIcon size={15} />
                       </div>
                       <div className="min-w-0">
@@ -1478,7 +1493,7 @@ export default function LabsTab({
                     </div>
                     <ChevronDownIcon
                       size={14}
-                      className={`text-brand shrink-0 transition-transform duration-200 ${
+                      className={`text-ink-muted shrink-0 transition-transform duration-200 ${
                         activeExtraDrawer === "doctor" ? "rotate-180" : ""
                       }`}
                     />
@@ -1495,7 +1510,10 @@ export default function LabsTab({
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-lg bg-app-subtle border border-app-line flex items-center justify-center text-brand shrink-0">
+                      <div
+                        className="w-8 h-8 rounded-lg bg-app-subtle border border-app-line flex items-center justify-center shrink-0"
+                        style={{ color: "var(--ring-sleep)" }}
+                      >
                         <SparkRuleIcon size={15} />
                       </div>
                       <div className="min-w-0">
@@ -1513,7 +1531,7 @@ export default function LabsTab({
                     </div>
                     <ChevronDownIcon
                       size={14}
-                      className={`text-brand shrink-0 transition-transform duration-200 ${
+                      className={`text-ink-muted shrink-0 transition-transform duration-200 ${
                         activeExtraDrawer === "coach" ? "rotate-180" : ""
                       }`}
                     />
@@ -1530,7 +1548,10 @@ export default function LabsTab({
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-lg bg-app-subtle border border-app-line flex items-center justify-center text-brand shrink-0">
+                      <div
+                        className="w-8 h-8 rounded-lg bg-app-subtle border border-app-line flex items-center justify-center shrink-0"
+                        style={{ color: "var(--ring-stress)" }}
+                      >
                         <TrendCompareIcon size={15} />
                       </div>
                       <div className="min-w-0">
@@ -1548,7 +1569,7 @@ export default function LabsTab({
                     </div>
                     <ChevronDownIcon
                       size={14}
-                      className={`text-brand shrink-0 transition-transform duration-200 ${
+                      className={`text-ink-muted shrink-0 transition-transform duration-200 ${
                         activeExtraDrawer === "before_after" ? "rotate-180" : ""
                       }`}
                     />
@@ -1789,7 +1810,8 @@ export default function LabsTab({
                           <div className="flex items-center gap-2 flex-wrap">
                             <TimerIcon
                               size={16}
-                              className="text-brand shrink-0"
+                              style={{ color: "var(--ring-activity)" }}
+                              className="shrink-0"
                             />
                             <h3 className="text-sm font-semibold text-ink">
                               {t("retest.title")}
@@ -2229,7 +2251,7 @@ export default function LabsTab({
             }}
             className="tactile-btn inline-flex items-center gap-1.5 rounded-full bg-app-card hover:bg-brand-soft border border-app-line hover:border-brand-border px-4 py-2 text-xs font-medium text-ink-secondary hover:text-brand tabular-nums shadow-sm"
           >
-            <BookCatalogIcon size={14} className="text-brand shrink-0" />
+            <BookCatalogIcon size={14} className="text-ink-secondary shrink-0" />
             <span>
               {t("labs.bottomCatalogBtn", { count: supportedCount })}
             </span>

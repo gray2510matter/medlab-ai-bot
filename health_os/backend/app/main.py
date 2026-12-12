@@ -22,9 +22,10 @@ from app.auth import (
 )
 from app.config import FRONTEND_DIST_DIR, settings
 from app.database import AsyncSessionLocal, engine, get_db, init_models
-from app.demo_seed import delete_all_user_data, ensure_demo_user
+from app.demo_seed import delete_all_user_data, ensure_demo_user, resolve_demo_user_id
 from app.models import DailyCheckin, DoctorOrder, LabResult, User
 from app.routers import coach, dashboard, labs, ml_risks, notifications, orders, summary
+from app.services.bot_service import process_telegram_update, telegram_bot_polling_loop
 from app.services.notification_service import notification_scheduler_loop
 from app.services.clinical_markers import normalize_lang
 from app.services.health_logic import (
@@ -93,14 +94,16 @@ async def lifespan(_: FastAPI):
         load_ml_bundle()
         log.info("Loaded NHANES ML models into memory (RSS=%.2f MB)", get_process_rss_mb())
     notif_task = asyncio.create_task(notification_scheduler_loop())
+    bot_task = asyncio.create_task(telegram_bot_polling_loop())
     try:
         yield
     finally:
-        notif_task.cancel()
-        try:
-            await notif_task
-        except asyncio.CancelledError:
-            pass
+        for task in (notif_task, bot_task):
+            task.cancel()
+            try:
+                await task
+            except asyncio.CancelledError:
+                pass
         await engine.dispose()
 
 
@@ -140,6 +143,7 @@ class RegisterProfileRequest(BaseModel):
 class DemoAuthRequest(BaseModel):
     lang: str | None = Field(default=None, pattern="^(kk|ru|en)$")
     language: str | None = Field(default=None, pattern="^(kk|ru|en)$")
+    device_id: str | None = Field(default=None, max_length=128)
 
 
 class ProfileSummaryResponse(BaseModel):
@@ -391,7 +395,8 @@ async def auth_demo(
 ):
     req_lang = (payload.language or payload.lang) if payload else None
     effective_lang = req_lang or lang
-    demo_user = await ensure_demo_user(db, force_reset=False, lang=effective_lang)
+    demo_uid = resolve_demo_user_id(payload.device_id if payload else None)
+    demo_user = await ensure_demo_user(db, force_reset=False, lang=effective_lang, demo_user_id=demo_uid)
     token = create_session_token(demo_user.id, is_demo=True)
     lk = normalize_lang(demo_user.lang)
     notice = {
@@ -415,9 +420,21 @@ async def reset_demo(
 ):
     req_lang = (payload.language or payload.lang) if payload else None
     effective_lang = req_lang or lang
-    demo_user = await ensure_demo_user(db, force_reset=True, lang=effective_lang)
+    demo_uid = resolve_demo_user_id(payload.device_id if payload else None)
+    demo_user = await ensure_demo_user(db, force_reset=True, lang=effective_lang, demo_user_id=demo_uid)
     token = create_session_token(demo_user.id, is_demo=True)
     return {"token": token, "mode": "demo", "reset": True, "user": _serialize_user(demo_user)}
+
+
+@app.post("/api/telegram/webhook")
+async def telegram_webhook(request: Request):
+    """Опциональный webhook-приёмник команд бота MedLab Health OS (/start)."""
+    try:
+        update = await request.json()
+    except Exception:
+        return {"ok": False}
+    handled = await process_telegram_update(update)
+    return {"ok": True, "handled": handled}
 
 
 @app.get("/api/me", response_model=ProfileSummaryResponse)

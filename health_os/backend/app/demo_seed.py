@@ -1,3 +1,4 @@
+import hashlib
 import json
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -18,6 +19,21 @@ from app.models import (
 )
 
 DEMO_USER_ID = 999001
+DEMO_SESSION_BASE_ID = 9_000_000_000_000
+
+
+def resolve_demo_user_id(device_id: str | None) -> int:
+    """Возвращает изолированный user_id демо-профиля для конкретного устройства/браузера.
+
+    Если device_id не передан (совместимость со старыми тестами), используется DEMO_USER_ID.
+    Диапазон >= 9_000_000_000_000 не пересекается с telegram_id и LOCAL_PROFILE_BASE_ID (8e12).
+    """
+    cleaned = (device_id or "").strip()
+    if not cleaned:
+        return DEMO_USER_ID
+    digest = hashlib.sha256(f"medlab-demo:{cleaned}".encode("utf-8")).digest()
+    offset = int.from_bytes(digest[:6], "big") % 900_000_000_000
+    return DEMO_SESSION_BASE_ID + offset
 
 
 def get_user_tz(tz_name: str = "Asia/Almaty"):
@@ -56,8 +72,8 @@ DEMO_HISTORY_DAYS = [
         "nutrition_text": "Овсянка с бананом, куриный суп и гречка с котлетой",
         "hydration_level": "1_2l",
         "water_glasses": 6,
-        "nut_flags": ["protein"],
-        "meals_tags": ["homemade", "protein"],
+        "nut_flags": ["protein", "fruits"],
+        "meals_tags": ["homemade", "protein", "fruit"],
         "activity_level": "short_walk",
         "activity_minutes": 25,
         "activity_steps": 6400,
@@ -159,8 +175,8 @@ DEMO_HISTORY_DAYS = [
         "nutrition_text": "Творог с ягодами, плов с говядиной и салат из огурцов и томатов",
         "hydration_level": "2_3l",
         "water_glasses": 9,
-        "nut_flags": ["protein", "veggies"],
-        "meals_tags": ["homemade", "protein", "vegetables"],
+        "nut_flags": ["protein", "veggies", "fruits"],
+        "meals_tags": ["homemade", "protein", "vegetables", "fruit"],
         "activity_level": "active_day",
         "activity_minutes": 40,
         "activity_steps": 8400,
@@ -200,8 +216,8 @@ DEMO_HISTORY_DAYS = [
         "nutrition_text": "Овсянка с яблоком, чечевичный суп и лаваш с сыром",
         "hydration_level": "1_2l",
         "water_glasses": 6,
-        "nut_flags": ["protein", "veggies"],
-        "meals_tags": ["homemade", "protein", "vegetables"],
+        "nut_flags": ["protein", "fruits"],
+        "meals_tags": ["homemade", "protein", "fruit"],
         "activity_level": "short_walk",
         "activity_minutes": 20,
         "activity_steps": 5400,
@@ -220,8 +236,8 @@ DEMO_HISTORY_DAYS = [
         "nutrition_text": "Греческий йогурт с бананом, тушёная индейка с гречкой и огурцами",
         "hydration_level": "1_2l",
         "water_glasses": 6,
-        "nut_flags": ["protein", "veggies"],
-        "meals_tags": ["homemade", "protein", "vegetables"],
+        "nut_flags": ["protein", "veggies", "fruits"],
+        "meals_tags": ["homemade", "protein", "vegetables", "fruit"],
         "activity_level": "active_day",
         "activity_minutes": 35,
         "activity_steps": 7900,
@@ -281,8 +297,8 @@ DEMO_HISTORY_DAYS = [
         "nutrition_text": "Овсянка с бананом, куриный суп и гречка с котлетой",
         "hydration_level": "1_2l",
         "water_glasses": 6,
-        "nut_flags": ["protein"],
-        "meals_tags": ["homemade", "protein"],
+        "nut_flags": ["protein", "fruits"],
+        "meals_tags": ["homemade", "protein", "fruit"],
         "activity_level": "active_day",
         "activity_minutes": 30,
         "activity_steps": 7400,
@@ -373,30 +389,36 @@ DEMO_HISTORY_DAYS = [
 ]
 
 
-async def ensure_demo_user(db: AsyncSession, force_reset: bool = False, lang: str | None = None) -> User:
+async def ensure_demo_user(
+    db: AsyncSession,
+    force_reset: bool = False,
+    lang: str | None = None,
+    demo_user_id: int | None = None,
+) -> User:
     """Создаёт или обновляет синтетический демо-профиль (16 дней записей с текстами и NLP-флагами)."""
+    target_uid = int(demo_user_id) if demo_user_id else DEMO_USER_ID
     tz = get_user_tz("Asia/Almaty")
     now_local = datetime.now(tz)
     today = now_local.date()
     target_lang = lang if lang in ("kk", "ru", "en") else None
 
     if force_reset:
-        await delete_all_user_data(db, DEMO_USER_ID)
+        await delete_all_user_data(db, target_uid)
 
-    existing = await db.get(User, DEMO_USER_ID)
+    existing = await db.get(User, target_uid)
     if existing:
         latest_row = await db.scalar(
             select(DailyCheckin)
-            .where(DailyCheckin.user_id == DEMO_USER_ID)
+            .where(DailyCheckin.user_id == target_uid)
             .order_by(DailyCheckin.date.desc())
             .limit(1)
         )
         total_cnt = int(
-            await db.scalar(select(func.count(DailyCheckin.id)).where(DailyCheckin.user_id == DEMO_USER_ID)) or 0
+            await db.scalar(select(func.count(DailyCheckin.id)).where(DailyCheckin.user_id == target_uid)) or 0
         )
         yesterday_iso = (today - timedelta(days=1)).isoformat()
         tsh_exists = await db.scalar(
-            select(LabResult.id).where(LabResult.user_id == DEMO_USER_ID, LabResult.marker_code == "TSH").limit(1)
+            select(LabResult.id).where(LabResult.user_id == target_uid, LabResult.marker_code == "TSH").limit(1)
         )
         has_wave3_data = bool(
             latest_row
@@ -412,10 +434,10 @@ async def ensure_demo_user(db: AsyncSession, force_reset: bool = False, lang: st
                 await db.commit()
                 await db.refresh(existing)
             return existing
-        await delete_all_user_data(db, DEMO_USER_ID)
+        await delete_all_user_data(db, target_uid)
 
     demo_user = User(
-        id=DEMO_USER_ID,
+        id=target_uid,
         telegram_id=None,
         auth_source="demo",
         username="demo_medlab_kz",
@@ -450,7 +472,7 @@ async def ensure_demo_user(db: AsyncSession, force_reset: bool = False, lang: st
 
         db.add(
             DailyCheckin(
-                user_id=DEMO_USER_ID,
+                user_id=target_uid,
                 date=d_str,
                 sleep_bedtime="23:30",
                 sleep_waketime="07:00",
@@ -482,7 +504,7 @@ async def ensure_demo_user(db: AsyncSession, force_reset: bool = False, lang: st
     db.add_all(
         [
             DoctorOrder(
-                user_id=DEMO_USER_ID,
+                user_id=target_uid,
                 kind="restriction",
                 title="Ограничить добавленный сахар и сладкие напитки вечером",
                 remind_time="09:00",
@@ -490,7 +512,7 @@ async def ensure_demo_user(db: AsyncSession, force_reset: bool = False, lang: st
                 active=True,
             ),
             DoctorOrder(
-                user_id=DEMO_USER_ID,
+                user_id=target_uid,
                 kind="regular",
                 title="Разминка грудного отдела 10 мин",
                 interval_days=2,
@@ -529,7 +551,7 @@ async def ensure_demo_user(db: AsyncSession, force_reset: bool = False, lang: st
     for taken_at, code, val, unit in synthetic_labs:
         db.add(
             LabResult(
-                user_id=DEMO_USER_ID,
+                user_id=target_uid,
                 taken_at=taken_at,
                 marker_code=code,
                 value=val,
@@ -539,5 +561,5 @@ async def ensure_demo_user(db: AsyncSession, force_reset: bool = False, lang: st
         )
 
     await db.commit()
-    result = await db.execute(select(User).where(User.id == DEMO_USER_ID))
+    result = await db.execute(select(User).where(User.id == target_uid))
     return result.scalar_one()

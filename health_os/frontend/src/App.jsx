@@ -202,12 +202,11 @@ function parseOptionalMetric(rawVal, min, max) {
 const TAB_IDS = ["home", "labs", "summary", "coach", "profile"];
 
 const TIMEZONE_OPTIONS = [
-  "Asia/Almaty",
-  "Asia/Qyzylorda",
-  "Asia/Aqtobe",
-  "Asia/Atyrau",
-  "Europe/Moscow",
-  "UTC",
+  { value: "Asia/Almaty", labelKey: "tz.almaty" },
+  { value: "Europe/Moscow", labelKey: "tz.moscow" },
+  { value: "Asia/Dubai", labelKey: "tz.dubai" },
+  { value: "Europe/London", labelKey: "tz.london" },
+  { value: "America/New_York", labelKey: "tz.new_york" },
 ];
 
 function buildDefaultRhythms(t) {
@@ -686,7 +685,9 @@ export default function App() {
       const dash = await api.updateTimezone(tz);
       setDashboard(dash);
       setProfile((p) => (p ? { ...p, timezone: tz } : p));
-      showToast(t("auth.toastTzUpdated", { tz }));
+      const tzMeta = TIMEZONE_OPTIONS.find((item) => item.value === tz);
+      const tzLabel = tzMeta ? t(tzMeta.labelKey) : tz;
+      showToast(t("auth.toastTzUpdated", { tz: tzLabel }));
     } catch (err) {
       setError(err.message);
     } finally {
@@ -1151,9 +1152,14 @@ export default function App() {
   return (
     <div className="min-h-screen bg-app-bg">
       {toast && (
-        <div className="fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm rounded-xl bg-app-card border border-brand-border text-ink px-4 py-2.5 text-xs font-medium shadow-md flex items-center justify-center gap-2 tabular-nums animate-fade-in">
-          <span className="w-2 h-2 rounded-full bg-brand shrink-0" />
-          <span>{toast}</span>
+        <div
+          className="fixed left-4 right-4 z-50 pointer-events-none flex justify-center"
+          style={{ top: "calc(0.75rem + env(safe-area-inset-top, 0px))" }}
+        >
+          <div className="pointer-events-auto max-w-[380px] w-full sm:w-auto rounded-xl bg-app-card border border-brand-border text-ink px-4 py-2.5 text-xs font-medium shadow-md flex items-center justify-center gap-2 tabular-nums animate-fade-in text-center break-words [overflow-wrap:anywhere]">
+            <span className="w-2 h-2 rounded-full bg-brand shrink-0" />
+            <span className="min-w-0 break-words">{toast}</span>
+          </div>
         </div>
       )}
 

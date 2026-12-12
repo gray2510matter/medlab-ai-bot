@@ -36,8 +36,8 @@ from app.services.health_logic import has_any_checkin_sphere
 log = logging.getLogger("health_os.notifications")
 
 DEFAULT_DEV_BOT_USERNAME = "MedLab_Health_OS_Dev_bot"
-SCHEDULER_INTERVAL_SECONDS = 15 * 60  # проверка каждые 15 минут
-SCHEDULER_INITIAL_DELAY_SECONDS = 60  # мягкая пауза после старта сервера
+SCHEDULER_INTERVAL_SECONDS = 30  # проверка каждые 30 секунд для точной доставки в заданную минуту
+SCHEDULER_INITIAL_DELAY_SECONDS = 15  # короткая пауза после старта сервера
 
 # Шаблоны текстов без траты токенов ИИ (структура под язык профиля: kk / ru / en)
 NOTIFICATION_TEMPLATES: dict[str, dict[str, str]] = {
@@ -46,7 +46,7 @@ NOTIFICATION_TEMPLATES: dict[str, dict[str, str]] = {
             "MedLab Health OS · Хабарламаларды тексеру\n\n"
             "Telegram хабарламалары сәтті қосылды. "
             "Мұнда дәрігер тағайындаулары бойынша жеке еске салғыштар, "
-            "талдауды бақылау қайта тапсыру мерзімдері және қосылған болса кешкі «Күн контексті» келеді."
+            "талдауды бақылау қайта тапсыру мерзімдері және қосылған болса кешкі «Күн күнделігі» келеді."
         ),
         "order": (
             "MedLab · Жеке еске салғыш ({time})\n\n"
@@ -64,7 +64,7 @@ NOTIFICATION_TEMPLATES: dict[str, dict[str, str]] = {
             "Қанды аш қарынға тапсыратын болсаңыз, зертханаға таңертең барған ыңғайлы."
         ),
         "evening_checkin": (
-            "MedLab · Күн контексті\n\n"
+            "MedLab · Күн күнделігі\n\n"
             "Бүгінгі ұйқы, кернеу, тамақтану және қозғалыс белгілері әлі толтырылмаған. "
             "Бір минут уақытыңыз болса, MedLab ішінде бүгінгі күннің қысқаша көрінісін белгілеңіз."
         ),
@@ -74,7 +74,7 @@ NOTIFICATION_TEMPLATES: dict[str, dict[str, str]] = {
             "MedLab Health OS · Проверка уведомлений\n\n"
             "Telegram-уведомления подключены корректно. "
             "Сюда будут приходить ваши личные напоминания о назначениях, сроках пересдачи анализов "
-            "и, если включено, вечерний «Контекст дня»."
+            "и, если включено, вечерний «Дневник дня»."
         ),
         "order": (
             "MedLab · Личное напоминание ({time})\n\n"
@@ -92,7 +92,7 @@ NOTIFICATION_TEMPLATES: dict[str, dict[str, str]] = {
             "При сдаче крови натощак удобнее планировать визит в лабораторию утром."
         ),
         "evening_checkin": (
-            "MedLab · Контекст дня\n\n"
+            "MedLab · Дневник дня\n\n"
             "Сегодняшние отметки сна, напряжения, питания и движения пока пусты. "
             "Если есть минута — зафиксируйте короткую картину дня в MedLab."
         ),
@@ -101,7 +101,7 @@ NOTIFICATION_TEMPLATES: dict[str, dict[str, str]] = {
         "test": (
             "MedLab Health OS · Notification check\n\n"
             "Telegram notifications are connected. You will receive your scheduled personal reminders, "
-            "lab retest notices, and optional evening Daily Context prompts here."
+            "lab retest notices, and optional evening Daily Diary prompts here."
         ),
         "order": (
             "MedLab · Personal reminder ({time})\n\n"
@@ -119,7 +119,7 @@ NOTIFICATION_TEMPLATES: dict[str, dict[str, str]] = {
             "For fasting blood work, scheduling a morning lab visit is usually most convenient."
         ),
         "evening_checkin": (
-            "MedLab · Daily Context\n\n"
+            "MedLab · Daily Diary\n\n"
             "Today's sleep, stress, nutrition, and movement entries are still empty. "
             "If you have a minute, log a quick snapshot of your day in MedLab."
         ),
@@ -308,7 +308,7 @@ async def _process_user_order_reminders(
             time=order.remind_time or "09:00",
             title=order.title,
         )
-        ok, _ = await send_telegram_message(int(user.telegram_id), msg)
+        ok, _ = await send_telegram_message(int(user.telegram_id), msg, lang=user.lang)
         if ok:
             order.last_sent_at = now_utc
             user.last_notified_at = now_utc
@@ -401,7 +401,7 @@ async def _process_user_retest_reminders(
             target_date=target_str,
             markers_list=markers_list,
         )
-        ok, _ = await send_telegram_message(int(user.telegram_id), msg)
+        ok, _ = await send_telegram_message(int(user.telegram_id), msg, lang=user.lang)
         if ok:
             await _record_dedupe_log(db, user.id, stage, dedupe_key)
             user.last_notified_at = now_utc

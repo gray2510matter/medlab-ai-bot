@@ -2,6 +2,23 @@ import { cleanUiText } from "./cleanText.js";
 
 const TOKEN_KEY = "medlab_health_os_token";
 const SAVED_PROFILES_KEY = "medlab_health_os_profiles";
+const DEVICE_ID_KEY = "medlab_health_os_device_id";
+
+export function getOrCreateDeviceId() {
+  try {
+    let id = localStorage.getItem(DEVICE_ID_KEY);
+    if (id && id.length >= 8) return id;
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+      id = crypto.randomUUID();
+    } else {
+      id = `dev-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+    }
+    localStorage.setItem(DEVICE_ID_KEY, id);
+    return id;
+  } catch {
+    return `mem-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  }
+}
 
 export function getStoredToken() {
   return localStorage.getItem(TOKEN_KEY) || "";
@@ -194,12 +211,18 @@ export const api = {
   loginDemo: (lang) =>
     request("/api/auth/demo", {
       method: "POST",
-      body: JSON.stringify(lang ? { lang } : {}),
+      body: JSON.stringify({
+        ...(lang ? { lang } : {}),
+        device_id: getOrCreateDeviceId(),
+      }),
     }),
   resetDemo: (lang) =>
     request("/api/auth/demo/reset", {
       method: "POST",
-      body: JSON.stringify(lang ? { lang } : {}),
+      body: JSON.stringify({
+        ...(lang ? { lang } : {}),
+        device_id: getOrCreateDeviceId(),
+      }),
     }),
   getMe: () => request("/api/me"),
   deleteMe: () => request("/api/me", { method: "DELETE" }),

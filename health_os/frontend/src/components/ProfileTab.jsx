@@ -101,8 +101,15 @@ export default function ProfileTab({
     connect_url: DEFAULT_CONNECT_URL,
   });
   const [notifBusy, setNotifBusy] = useState(false);
+  const [eveningTimeDraft, setEveningTimeDraft] = useState(
+    profile?.evening_checkin_time || "20:30"
+  );
   const [testBusy, setTestBusy] = useState(false);
   const [testFeedback, setTestFeedback] = useState(null); // { ok: bool, text: string }
+
+  useEffect(() => {
+    setEveningTimeDraft(notifSettings.evening_checkin_time || "20:30");
+  }, [notifSettings.evening_checkin_time]);
 
   useEffect(() => {
     let cancelled = false;
@@ -185,15 +192,7 @@ export default function ProfileTab({
               {t("common.yearsOld", { age: profile.age })}
             </p>
           </div>
-          <span
-            className={`static-pill px-2.5 py-1 text-[11px] font-medium border ${
-              profile.is_demo
-                ? "bg-app-subtle border-app-line text-ink-secondary"
-                : profile.auth_source === "telegram"
-                ? "bg-brand-soft border-brand-border text-brand"
-                : "bg-app-subtle border-brand-border text-brand"
-            }`}
-          >
+          <span className="text-[11px] font-medium text-ink-muted select-none">
             {profile.is_demo
               ? t("common.demoProfile")
               : profile.auth_source === "telegram"
@@ -433,14 +432,18 @@ export default function ProfileTab({
               {t("profile.tzLabel")}
             </label>
             <select
-              value={profile.timezone}
+              value={
+                TIMEZONE_OPTIONS.some((opt) => opt.value === profile.timezone)
+                  ? profile.timezone
+                  : "Asia/Almaty"
+              }
               disabled={busy}
               onChange={(e) => onTimezoneChange(e.target.value)}
               className="input-field w-full px-2.5 py-2 text-xs"
             >
               {TIMEZONE_OPTIONS.map((tz) => (
-                <option key={tz} value={tz}>
-                  {tz}
+                <option key={tz.value} value={tz.value}>
+                  {t(tz.labelKey)}
                 </option>
               ))}
             </select>
@@ -544,21 +547,45 @@ export default function ProfileTab({
               </div>
 
               {notifSettings.notify_evening_checkin && (
-                <label className="sub-panel px-3 py-2 flex items-center justify-between gap-2 text-xs text-ink-secondary">
-                  <span>{t("notif.eveningTimeLabel")}</span>
-                  <input
-                    type="time"
-                    disabled={notifBusy}
-                    value={notifSettings.evening_checkin_time || "20:30"}
-                    onChange={(e) =>
-                      handleNotifPatch(
-                        { evening_checkin_time: e.target.value },
-                        t("notif.eveningTimeToast", { time: e.target.value })
-                      )
-                    }
-                    className="rounded-lg bg-app-card border border-app-line focus:border-brand focus:outline-none px-2 py-1 text-xs text-ink tabular-nums"
-                  />
-                </label>
+                <div className="sub-panel px-3 py-2 flex items-center justify-between gap-2 flex-wrap text-xs text-ink-secondary">
+                  <label
+                    htmlFor="evening-reminder-time"
+                    className="min-w-0 flex-1"
+                  >
+                    {t("notif.eveningTimeLabel")}
+                  </label>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <input
+                      id="evening-reminder-time"
+                      type="time"
+                      value={eveningTimeDraft}
+                      onChange={(e) => setEveningTimeDraft(e.target.value)}
+                      className="rounded-lg bg-app-card border border-app-line focus:border-brand focus:outline-none px-2 py-1 text-xs text-ink tabular-nums"
+                    />
+                    <button
+                      type="button"
+                      disabled={
+                        notifBusy ||
+                        !/^([01]\d|2[0-3]):[0-5]\d$/.test(
+                          (eveningTimeDraft || "").trim()
+                        ) ||
+                        eveningTimeDraft ===
+                          (notifSettings.evening_checkin_time || "20:30")
+                      }
+                      onClick={() =>
+                        handleNotifPatch(
+                          { evening_checkin_time: eveningTimeDraft },
+                          t("notif.eveningTimeToast", {
+                            time: eveningTimeDraft,
+                          })
+                        )
+                      }
+                      className="btn-primary rounded-lg px-2.5 py-1 text-[11px] disabled:opacity-45 shrink-0"
+                    >
+                      {t("common.save")}
+                    </button>
+                  </div>
+                </div>
               )}
             </div>
           </div>

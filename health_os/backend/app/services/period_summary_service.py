@@ -109,6 +109,7 @@ HYDRATION_MIDPOINT_LITERS = {
 NUTRITION_STATS_ORDER = (
     ("protein", "positive"),
     ("veggies", "positive"),
+    ("fruits", "positive"),
     ("sweet", "caution"),
     ("fatty_fastfood", "caution"),
     ("late_meal", "caution"),
@@ -118,6 +119,7 @@ NUTRITION_LABELS_I18N: dict[str, dict[str, str]] = {
     "kk": {
         "protein": "Ақуыз",
         "veggies": "Көкөністер",
+        "fruits": "Жемістер мен жидектер",
         "sweet": "Тәтті тағам",
         "fatty_fastfood": "Фастфуд / майлы тағам",
         "late_meal": "Кешкі кеш тамақтану",
@@ -125,6 +127,7 @@ NUTRITION_LABELS_I18N: dict[str, dict[str, str]] = {
     "ru": {
         "protein": "Белок",
         "veggies": "Овощи",
+        "fruits": "Фрукты и ягоды",
         "sweet": "Сладкое",
         "fatty_fastfood": "Фастфуд / жирное",
         "late_meal": "Поздний ужин",
@@ -132,6 +135,7 @@ NUTRITION_LABELS_I18N: dict[str, dict[str, str]] = {
     "en": {
         "protein": "Protein",
         "veggies": "Vegetables",
+        "fruits": "Fruits & berries",
         "sweet": "Sweets",
         "fatty_fastfood": "Fast food / rich meals",
         "late_meal": "Late dinner",

@@ -415,6 +415,7 @@ async def checkin_nutrition(
     flag_to_tag = {
         "protein": "protein",
         "veggies": "vegetables",
+        "fruits": "fruit",
         "sweet": "sweet",
         "fatty_fastfood": "fastfood",
         "late_meal": "late_meal",

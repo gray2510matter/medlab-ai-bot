@@ -327,7 +327,7 @@ export default function SummaryTab({ refreshKey = 0, showToast }) {
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div className="space-y-0.5 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <ChartRiskIcon size={17} className="text-brand shrink-0" />
+              <ChartRiskIcon size={17} className="text-ink-secondary shrink-0" />
               <h1 className="text-base font-semibold text-ink">
                 {t("summary.title")}
               </h1>
@@ -408,7 +408,11 @@ export default function SummaryTab({ refreshKey = 0, showToast }) {
               <div className="flex items-start justify-between gap-2 flex-wrap">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <CalmSphereIcon size={16} className="text-brand shrink-0" />
+                    <CalmSphereIcon
+                      size={16}
+                      style={{ color: "var(--ring-stress)" }}
+                      className="shrink-0"
+                    />
                     <h2 className="text-sm font-semibold text-ink">
                       {t("summary.stressCardTitle")}
                     </h2>
@@ -553,7 +557,11 @@ export default function SummaryTab({ refreshKey = 0, showToast }) {
               <div className="flex items-start justify-between gap-2 flex-wrap">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <MoonSphereIcon size={16} className="text-brand shrink-0" />
+                    <MoonSphereIcon
+                      size={16}
+                      style={{ color: "var(--ring-sleep)" }}
+                      className="shrink-0"
+                    />
                     <h2 className="text-sm font-semibold text-ink">
                       {t("summary.sleepCardTitle")}
                     </h2>
@@ -663,7 +671,8 @@ export default function SummaryTab({ refreshKey = 0, showToast }) {
                     <div className="flex items-center gap-2">
                       <NutritionSphereIcon
                         size={16}
-                        className="text-brand shrink-0"
+                        style={{ color: "var(--ring-nutrition)" }}
+                        className="shrink-0"
                       />
                       <h2 className="text-sm font-semibold text-ink">
                         {t("summary.nutritionCardTitle")}
@@ -764,7 +773,8 @@ export default function SummaryTab({ refreshKey = 0, showToast }) {
                     <div className="flex items-center gap-2">
                       <ActivitySphereIcon
                         size={16}
-                        className="text-brand shrink-0"
+                        style={{ color: "var(--ring-activity)" }}
+                        className="shrink-0"
                       />
                       <h2 className="text-sm font-semibold text-ink">
                         {t("summary.activityCardTitle")}
@@ -934,7 +944,7 @@ export default function SummaryTab({ refreshKey = 0, showToast }) {
             {/* ФИНАЛЬНЫЙ БЛОК: КЛЮЧЕВЫЕ МОМЕНТЫ */}
             <section className="rounded-2xl border-2 border-brand-border bg-brand-soft p-5 sm:p-6 space-y-3.5 shadow-sm">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-brand text-brand-on flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-app-card border border-brand-border text-brand flex items-center justify-center shrink-0">
                   <SparkRuleIcon size={16} />
                 </div>
                 <div className="space-y-0.5">
